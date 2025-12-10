@@ -1,0 +1,52 @@
+import java.util.Scanner;
+ class Circle{
+   private float radius;
+    
+    public Circle(){
+     this.radius =0.0f ;}
+  
+    public Circle( float r ){
+     this.radius = r;
+      }
+   
+    public float getRadius(){
+     return this.radius;}
+
+    public void setRadius( float r){
+     this.radius = r;}
+      
+   public float getArea (){
+    return Math.PI* this.radius* this.radius ;}
+} //end of class 
+
+class Cylinder extends Circle{
+  private float height;
+
+  public Cylinder(){
+   super();
+   this.height=0.0f;
+}
+ 
+  public Cylinder( float r, float h ){
+   super(r)  //call the constructor of base class 
+             // super() always first line of constructor 
+   this.height = h;}
+
+  public float getHeight(){
+ return this.height;}
+  public void setHeight( float h){
+   this. height=h;}
+
+ public float getVolume(){
+   return getArea()* this.height;}
+
+} //end of class 
+
+
+public class TestCylinder{
+ public static void main (String[] args){
+  Cylinder C1 = new Cylinder(3.5f, 8.5f);
+  System.out.println("Volume is "+ C1.getVolume());
+}//end of main
+}//end of class 
+    

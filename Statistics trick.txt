@@ -1,0 +1,38 @@
+🔹 3. Trick to remember easily
+
+Here’s a visual + mnemonic trick:
+
+Skewness:
+
+Imagine a tail pulling the mean.
+
+If the tail goes right → mean > median → skew > 0.
+
+If the tail goes left → mean < median → skew < 0.
+
+👉 Trick:
+Look at mean vs median:
+
+If mean > median → right skew.
+
+If mean < median → left skew.
+
+If mean ≈ median → symmetric.
+
+Kurtosis:
+
+Think of tails vs. peak:
+
+High kurtosis → “sharper peak + fatter tails” (more outliers).
+
+Low kurtosis → “flatter peak + thinner tails” (less outliers).
+
+👉 Trick:
+
+Normal distribution has kurtosis ≈ 3 (excess kurtosis ≈ 0).
+
+Compare your data’s tails to that.
+
+Heavy tails? Expect surprises (outliers). Light tails? Stable.
+
+Here’s a pictorial view of skewness and kurtosis:

@@ -1,0 +1,294 @@
+All Java variables must be identified with unique names.
+These unique names are called identifiers.
+When you do not want a variable's value to change, use the final keyword.
+A variable declared with final becomes a constant, which means unchangeable and read-only:
+
+Note: By convention, final variables in Java are usually written in upper case (e.g. BIRTHYEAR). It is not required, but useful for code readability and common for many programmers.
+
+Data types are divided into two groups:
+
+Primitive data types - includes byte, short, int, long, float, double, boolean and char
+Non-primitive data types - such as String, Arrays and Classes (you will learn more about these in a later chapter)
+
+Data Type	Description
+byte	Stores whole numbers from -128 to 127
+short	Stores whole numbers from -32,768 to 32,767
+int	Stores whole numbers from -2,147,483,648 to 2,147,483,647
+long	Stores whole numbers from -9,223,372,036,854,775,808 to 9,223,372,036,854,775,807
+float	Stores fractional numbers. Sufficient for storing 6 to 7 decimal digits
+double	Stores fractional numbers. Sufficient for storing 15 to 16 decimal digits
+boolean	Stores true or false values
+char	Stores a single character/letter or ASCII values
+
+Byte
+The byte data type can store whole numbers from -128 to 127. This can be used instead of int or other integer types to save memory when you are certain that the value will be within -128 and 127:
+
+Short
+The short data type can store whole numbers from -32768 to 32767:
+
+Use float or double?
+
+The precision of a floating point value indicates how many digits the value can have after the decimal point. The precision of float is only six or seven decimal digits, while double variables have a precision of about 16 digits. Therefore it is safer to use double for most calculations.
+
+The String type is so much used and integrated in Java, that some call it "the special ninth type".
+
+A String in Java is actually a non-primitive data type, because it refers to an object. The String object has methods that are used to perform certain operations on strings. Don't worry if you don't understand the term "object" just yet. We will learn more about strings and objects in a later chapter.
+
+Non-Primitive Data Types
+Non-primitive data types are called reference types because they refer to objects.
+
+The main differences between primitive and non-primitive data types are:
+
+Primitive types in Java are predefined and built into the language, while non-primitive types are created by the programmer (except for String).
+Non-primitive types can be used to call methods to perform certain operations, whereas primitive types cannot.
+Primitive types start with a lowercase letter (like int), while non-primitive types typically starts with an uppercase letter (like String).
+Primitive types always hold a value, whereas non-primitive types can be null.
+Examples of non-primitive types are Strings, Arrays, Classes etc. You will learn more about these in a later chapter.
+
+Java Type Casting
+Type casting is when you assign a value of one primitive data type to another type.
+
+In Java, there are two types of casting:
+
+Widening Casting (automatically) - converting a smaller type to a larger type size
+byte -> short -> char -> int -> long -> float -> double
+
+Narrowing Casting (manually) - converting a larger type to a smaller size type
+double -> float -> long -> int -> char -> short -> byte
+
+A String in Java is actually an object, which contain methods that can perform certain operations on strings. For example, the length of a string can be found with the length() method:
+
+Code	Result	Try it
+\n	New Line	
+\r	Carriage Return	
+\t	Tab	
+\b	Backspace	
+\f	Form Feed
+
+Class
+In the example above, we created a static method, which means that it can be accessed without creating an object of the class, unlike public, which can only be accessed by objects:
+
+Java Constructors
+A constructor in Java is a special method that is used to initialize objects.
+
+The constructor is called when an object of a class is created.
+
+It can be used to set initial values for object attributes:
+
+Note that the constructor name must match the class name, and it cannot have a return type (like void).
+
+Also note that the constructor is called when the object is created.
+
+All classes have constructors by default: if you do not create a class constructor yourself, Java creates one for you. However, then you are not able to set initial values for object attributes.
+
+Java this Keyword
+The this keyword in Java refers to the current object in a method or constructor.
+
+The this keyword is often used to avoid confusion when class attributes have the same name as method or constructor parameters.
+
+Sometimes a constructor or method has a parameter with the same name as a class variable. When this happens, the parameter temporarily hides the class variable inside that method or constructor.
+To refer to the class variable and not the parameter, you can use the this keyword:
+
+Calling a Constructor from Another Constructor
+You can also use this() to call another constructor in the same class.
+
+This is useful when you want to provide default values or reuse initialization code instead of repeating it.
+Note: The call to this() must be the first statement inside the constructor.
+When to use this?
+When a constructor or method has a parameter with the same name as a class variable, use this to update the class variable correctly.
+To call another constructor in the same class and reuse code.
+
+The public keyword is an access modifier, meaning that it is used to set the access level for classes, attributes, methods and constructors.
+
+We divide modifiers into two groups:
+
+Access Modifiers - controls the access level
+Non-Access Modifiers - do not control access level, but provides other functionality
+
+For attributes, methods and constructors, you can use the one of the following:
+
+Modifier	Description	
+public	The code is accessible for all classes	
+private	The code is only accessible within the declared class	
+default	The code is only accessible in the same package. This is used when you don't specify a modifier. You will learn more about packages in the Packages chapter	
+protected	The code is accessible in the same package and subclasses. You will learn more about subclasses and superclasses in the Inheritance chapter.
+
+The most commonly used non-access modifiers are final, static, and abstract.
+
+
+Abstract
+An abstract method belongs to an abstract class, and it does not have a body. The body is provided by the subclass:
+
+If you don't want the ability to override existing attribute values, declare attributes as final:
+Example
+// Code from filename: Main.java
+// abstract class
+abstract class Main {
+  public String fname = "John";
+  public int age = 24;
+  public abstract void study(); // abstract method
+}
+
+// Subclass (inherit from Main)
+class Student extends Main {
+  public int graduationYear = 2018;
+  public void study() { // the body of the abstract method is provided here
+    System.out.println("Studying all day long");
+  }
+}
+// End code from filename: Main.java
+
+// Code from filename: Second.java
+class Second {
+  public static void main(String[] args) {
+    // create an object of the Student class (which inherits attributes and methods from Main)
+    Student myObj = new Student();
+
+    System.out.println("Name: " + myObj.fname);
+    System.out.println("Age: " + myObj.age);
+    System.out.println("Graduation Year: " + myObj.graduationYear);
+    myObj.study(); // call abstract method
+  }
+}
+ 
+ 
+
+Modifier	Description
+final	Attributes and methods cannot be overridden/modified
+static	Attributes and methods belongs to the class, rather than an object
+abstract	Can only be used in an abstract class, and can only be used on methods. The method does not have a body, for example abstract void run();. The body is provided by the subclass (inherited from). You will learn more about inheritance and abstraction in the Inheritance and Abstraction chapters
+transient	Attributes and methods are skipped when serializing the object containing them
+synchronized	Methods can only be accessed by one thread at a time
+volatile	The value of an attribute is not cached thread-locally, and is always read from the "main memory"
+
+
+Why Encapsulation?
+Better control of class attributes and methods
+Class attributes can be made read-only (if you only use the get method), or write-only (if you only use the set method)
+Flexible: the programmer can change one part of the code without affecting other parts
+Increased security of data
+
+
+Java Packages & API
+A package in Java is used to group related classes. Think of it as a folder in a file directory. We use packages to avoid name conflicts, and to write a better maintainable code. Packages are divided into two categories:
+
+Built-in Packages (packages from the Java API)
+User-defined Packages (create your own packages)
+
+Why And When To Use "Inheritance" and "Polymorphism"?
+- It is useful for code reusability: reuse attributes and methods of an existing class when you create a new class.
+
+Java super Keyword
+In Java, the super keyword is used to refer to the parent class of a subclass.
+
+The most common use of the super keyword is to eliminate the confusion between superclasses and subclasses that have methods with the same name.
+
+It can be used in two main ways:
+
+To access attributes and methods from the parent class
+To call the parent class constructor.
+
+Java Inner Classes
+In Java, it is also possible to nest classes (a class within a class). The purpose of nested classes is to group classes that belong together, which makes your code more readable and maintainable.
+
+To access the inner class, create an object of the outer class, and then create an object of the inner class:
+
+
+Abstract Classes and Methods
+Data abstraction is the process of hiding certain details and showing only essential information to the user.
+Abstraction can be achieved with either abstract classes or interfaces (which you will learn more about in the next chapter).
+
+The abstract keyword is a non-access modifier, used for classes and methods:
+
+Abstract class: is a restricted class that cannot be used to create objects (to access it, it must be inherited from another class).
+
+Abstract method: can only be used in an abstract class, and it does not have a body. The body is provided by the subclass (inherited from).
+
+An abstract class can have both abstract and regular methods:
+
+abstract class Animal {
+  public abstract void animalSound();
+  public void sleep() {
+    System.out.println("Zzz");
+  }
+}
+
+Interfaces
+Another way to achieve abstraction in Java, is with interfaces.
+
+An interface is a completely "abstract class" that is used to group related methods with empty bodies:
+
+Example
+// interface
+interface Animal {
+  public void animalSound(); // interface method (does not have a body)
+  public void run(); // interface method (does not have a body)
+}
+
+Notes on Interfaces:
+Like abstract classes, interfaces cannot be used to create objects (in the example above, it is not possible to create an "Animal" object in the MyMainClass)
+Interface methods do not have a body - the body is provided by the "implement" class
+On implementation of an interface, you must override all of its methods
+Interface methods are by default abstract and public
+Interface attributes are by default public, static and final
+An interface cannot contain a constructor (as it cannot be used to create objects)
+Why And When To Use Interfaces?
+1) To achieve security - hide certain details and only show the important details of an object (interface).
+
+2) Java does not support "multiple inheritance" (a class can only inherit from one superclass). However, it can be achieved with interfaces, because the class can implement multiple interfaces. Note: To implement multiple interfaces, separate them with a comma (see example below).
+
+Enums
+An enum is a special "class" that represents a group of constants (unchangeable variables, like final variables).
+
+To create an enum, use the enum keyword (instead of class or interface), and separate the constants with a comma. Note that they should be in uppercase letters
+
+Enum is short for "enumerations", which means "specifically listed".
+
+You can access enum constants with the dot syntax:
+
+Loop Through an Enum
+The enum type has a values() method, which returns an array of all enum constants. This method is useful when you want to loop through the constants of an enum:
+
+Types of Errors in Java
+Error Type	Description
+Compile-Time Error	Detected by the compiler. Prevents code from running.
+Runtime Error	Occurs while the program is running. Often causes crashes.
+Logical Error	Code runs but gives incorrect results. Hardest to find.
+
+Good Habits to Avoid Errors
+Use meaningful variable names
+Read the error message carefully. What line does it mention?
+Check for missing semicolons or braces
+Look for typos in variable or method names
+
+What is Debugging?
+Debugging is the process of identifying and fixing errors or bugs in your code.
+
+It often involves:
+
+Reading error messages
+Tracing variable values step by step
+Testing small pieces of code independently
+Tip: Debugging is a skill that improves with practice. The more you debug, the better you get at spotting problems quickly.
+
+Debugging with IDEs
+Modern IDEs like IntelliJ IDEA, Eclipse, and NetBeans come with built-in debugging tools.
+
+Set breakpoints to pause the program at specific lines
+Step through code line by line
+Inspect variable values in real time
+Tip: Use your IDE's debugger to find errors faster - it's more powerful than print statements alone!
+
+Debugging Checklist
+Read the full error message, it often tells you exactly what's wrong
+Check if all variables are initialized before use
+Print variable values to trace the problem
+Watch for off-by-one errors in loops and arrays
+Comment out sections of code to find bugs
+
+
+
+
+ 
+
+
